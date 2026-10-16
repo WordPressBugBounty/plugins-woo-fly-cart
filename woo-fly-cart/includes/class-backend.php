@@ -618,18 +618,18 @@ if ( ! class_exists( 'WPCleverWoofc_Backend' ) ) {
                                             <li>
                                                 <label><input type="checkbox" name="woofc_settings[suggested][]"
                                                               value="wishlist" <?php echo esc_attr( in_array( 'wishlist', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Wishlist', 'woo-fly-cart' ); ?>
-                                                </label> <span class="description">(from
+                                                 <span class="description">(from
                                                     <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-wishlist&TB_iframe=true&width=800&height=550' ) ); ?>"
                                                        class="thickbox"
-                                                       title="WPC Smart Wishlist">WPC Smart Wishlist</a>)</span>
+                                                       title="WPC Smart Wishlist">WPC Smart Wishlist</a>)</span></label>
                                             </li>
                                             <li>
                                                 <label><input type="checkbox" name="woofc_settings[suggested][]"
                                                               value="compare" <?php echo esc_attr( in_array( 'compare', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Compare', 'woo-fly-cart' ); ?>
-                                                </label> <span class="description">(from
+                                                 <span class="description">(from
                                                 <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-compare&TB_iframe=true&width=800&height=550' ) ); ?>"
                                                    class="thickbox"
-                                                   title="WPC Smart Compare">WPC Smart Compare</a>)</span>
+                                                   title="WPC Smart Compare">WPC Smart Compare</a>)</span></label>
                                             </li>
                                         </ul>
                                         <span class="description">You can use
@@ -919,7 +919,7 @@ if ( ! class_exists( 'WPCleverWoofc_Backend' ) ) {
                     <?php } elseif ( $active_tab === 'localization' ) { ?>
                         <form method="post" action="options.php">
                             <?php settings_fields( 'woofc_localization' ); ?>
-                            <div class="woofc-card">
+                            <div class="woofc-card woofc-card-localization">
                                 <h2 class="woofc-card-title"><?php esc_html_e( 'Localization', 'woo-fly-cart' ); ?></h2>
                                 <p class="woofc-card-desc"><?php esc_html_e( 'Leave blank to use the default text and its equivalent translation in multiple languages.', 'woo-fly-cart' ); ?></p>
                                 <table class="woofc-form-table">

@@ -17,6 +17,7 @@
 /* === Settings Wrap === */
 .woofc-settings-wrap {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 90%;
     max-width: 960px;
     margin: 20px auto;
     color: var(--wpc-text);
@@ -29,7 +30,6 @@
     padding: 28px 32px;
     margin-bottom: 0;
     color: #fff;
-    box-shadow: var(--wpc-shadow-md);
     position: relative;
     overflow: hidden;
 }
@@ -217,6 +217,10 @@
     font-size: 13px;
 }
 
+.woofc-card-localization .regular-text {
+    width: 100%;
+}
+
 /* === Form Table === */
 .woofc-form-table {
     width: 100%;
@@ -325,6 +329,19 @@
     color: #111827;
 }
 
+.woofc-form-table .wp-picker-container {
+    position: relative;
+}
+
+.woofc-form-table .wp-picker-container .wp-picker-holder {
+    position: absolute;
+    top: 34px;
+}
+
+.woofc-form-table .wp-picker-container input.wp-color-picker {
+    min-width: 0;
+}
+
 /* === Submit Row === */
 .woofc-submit-row {
     margin-top: 28px;
@@ -410,6 +427,10 @@
     height: auto;
     border-radius: 6px;
     border: 1px solid #e5e7eb;
+}
+
+.woofc-nav-item.wpc-premium::after {
+    background: #c9356e;
 }
 
 .wpc-premium, .wpc-premium a,
