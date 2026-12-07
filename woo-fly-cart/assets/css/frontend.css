@@ -196,20 +196,22 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
 .woofc-area .woofc-save-for-later .woosl-product {
   display: flex !important;
   align-items: center;
+  gap: 10px;
   outline: none;
-  margin-left: -5px;
-  margin-right: -5px;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .woofc-area .woofc-save-for-later .woosl-product-image {
   width: 100px;
   flex: 0 0 100px;
-  margin: 0 5px;
+  margin: 0;
 }
 
 .woofc-area .woofc-save-for-later .woosl-product-info {
   flex-grow: 1;
-  margin: 0 5px;
+  min-width: 0;
+  margin: 0;
 }
 
 .woofc-area .woofc-save-for-later .woosl-product-name {
@@ -356,6 +358,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
   padding: 0 20px;
   margin-top: 15px;
   color: #ffffff;
+  overflow: hidden;
 }
 
 .woofc-area .woofc-suggested .woofc-suggested-products-slick {
@@ -421,24 +424,27 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
 .woofc-area .woofc-suggested .woofc-suggested-product {
   display: flex !important;
   align-items: center;
+  gap: 10px;
   outline: none;
-  margin-left: -5px;
-  margin-right: -5px;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .woofc-area .woofc-suggested .woofc-suggested-product-image {
   width: 100px;
   flex: 0 0 100px;
-  margin: 0 5px;
+  margin: 0;
 }
 
 .woofc-area .woofc-suggested .woofc-suggested-product-info {
   flex-grow: 1;
-  margin: 0 5px;
+  min-width: 0;
+  margin: 0;
 }
 
 .woofc-area .woofc-suggested .woofc-suggested-product-name {
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .woofc-area .woofc-suggested .woofc-suggested-product-image img {
@@ -3764,6 +3770,42 @@ body.rtl .woofc-menu-item .woofc-menu-item-inner:after {
   right: 10px;
 }
 
+body.rtl .woofc-area .slick-slide {
+  float: right;
+}
+
+body.rtl .woofc-area .woofc-suggested .woofc-suggested-product,
+body.rtl .woofc-area .woofc-save-for-later .woosl-product {
+  direction: rtl;
+  text-align: right;
+}
+
+@media only screen and (max-width: 768px) {
+  .woofc-area .woofc-area-mid {
+    min-height: 120px;
+  }
+  .woofc-area .woofc-area-bot {
+    max-height: 50vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .woofc-area .woofc-suggested {
+    margin-top: 10px;
+    padding: 0 15px;
+  }
+  .woofc-area .woofc-suggested .woofc-suggested-heading {
+    margin-bottom: 8px;
+  }
+  .woofc-area .woofc-suggested .woofc-suggested-product-image {
+    width: 64px;
+    flex: 0 0 64px;
+  }
+  .woofc-area .woofc-suggested .woofc-suggested-product-atc .button {
+    height: 28px;
+    line-height: 26px;
+    padding: 0 12px;
+  }
+}
 /* WPC Estimated Delivery Date */
 .woofc-item-estimated-delivery-date .wpced .wpced-inner {
   font-size: 12px;

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Fly Cart for WooCommerce 6.3.1\n"
+"Project-Id-Version: WPC Fly Cart for WooCommerce 6.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-fly-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-16T03:56:20+00:00\n"
+"POT-Creation-Date: 2026-12-07T02:17:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woo-fly-cart\n"
@@ -359,7 +359,7 @@ msgstr ""
 #: includes/class-backend.php:489
 #: includes/class-backend.php:1027
 #: includes/class-backend.php:1033
-#: wpc-fly-cart.php:614
+#: wpc-fly-cart.php:620
 msgid "Subtotal"
 msgstr ""
 
@@ -426,7 +426,7 @@ msgstr ""
 #: includes/class-backend.php:558
 #: includes/class-backend.php:1071
 #: includes/class-backend.php:1077
-#: wpc-fly-cart.php:652
+#: wpc-fly-cart.php:658
 msgid "Total"
 msgstr ""
 
@@ -526,7 +526,7 @@ msgstr ""
 #: includes/class-backend.php:695
 #: includes/class-backend.php:994
 #: includes/class-backend.php:1000
-#: wpc-fly-cart.php:602
+#: wpc-fly-cart.php:608
 msgid "Empty cart"
 msgstr ""
 
@@ -546,14 +546,14 @@ msgstr ""
 #: includes/class-backend.php:715
 #: includes/class-backend.php:1016
 #: includes/class-backend.php:1022
-#: wpc-fly-cart.php:606
+#: wpc-fly-cart.php:612
 msgid "Share cart"
 msgstr ""
 
 #: includes/class-backend.php:726
 #: includes/class-backend.php:1104
 #: includes/class-backend.php:1110
-#: wpc-fly-cart.php:700
+#: wpc-fly-cart.php:706
 msgid "Continue shopping"
 msgstr ""
 
@@ -696,31 +696,31 @@ msgid "Cart heading"
 msgstr ""
 
 #: includes/class-backend.php:933
-#: wpc-fly-cart.php:389
+#: wpc-fly-cart.php:395
 msgid "Shopping cart"
 msgstr ""
 
 #: includes/class-backend.php:938
 #: includes/class-backend.php:944
-#: wpc-fly-cart.php:392
-#: wpc-fly-cart.php:780
+#: wpc-fly-cart.php:398
+#: wpc-fly-cart.php:824
 msgid "Close"
 msgstr ""
 
 #. translators: product
 #: includes/class-backend.php:949
 #: includes/class-backend.php:955
-#: wpc-fly-cart.php:535
+#: wpc-fly-cart.php:541
 msgid "Remove"
 msgstr ""
 
 #: includes/class-backend.php:966
-#: wpc-fly-cart.php:240
+#: wpc-fly-cart.php:246
 msgid "Do you want to remove this item?"
 msgstr ""
 
 #: includes/class-backend.php:977
-#: wpc-fly-cart.php:241
+#: wpc-fly-cart.php:247
 msgid "Undo?"
 msgstr ""
 
@@ -730,13 +730,13 @@ msgstr ""
 
 #. translators: product
 #: includes/class-backend.php:989
-#: wpc-fly-cart.php:242
+#: wpc-fly-cart.php:248
 #, php-format
 msgid "%s was removed."
 msgstr ""
 
 #: includes/class-backend.php:1011
-#: wpc-fly-cart.php:239
+#: wpc-fly-cart.php:245
 msgid "Do you want to empty the cart?"
 msgstr ""
 
@@ -760,22 +760,22 @@ msgstr ""
 
 #: includes/class-backend.php:1082
 #: includes/class-backend.php:1088
-#: wpc-fly-cart.php:660
-#: wpc-fly-cart.php:664
-#: wpc-fly-cart.php:776
+#: wpc-fly-cart.php:666
+#: wpc-fly-cart.php:670
+#: wpc-fly-cart.php:820
 msgid "Cart"
 msgstr ""
 
 #: includes/class-backend.php:1093
 #: includes/class-backend.php:1099
-#: wpc-fly-cart.php:660
-#: wpc-fly-cart.php:669
-#: wpc-fly-cart.php:777
+#: wpc-fly-cart.php:666
+#: wpc-fly-cart.php:675
+#: wpc-fly-cart.php:821
 msgid "Checkout"
 msgstr ""
 
 #: includes/class-backend.php:1121
-#: wpc-fly-cart.php:726
+#: wpc-fly-cart.php:735
 msgid "You may be interested in&hellip;"
 msgstr ""
 
@@ -784,7 +784,7 @@ msgid "There are no products"
 msgstr ""
 
 #: includes/class-backend.php:1132
-#: wpc-fly-cart.php:546
+#: wpc-fly-cart.php:552
 msgid "There are no products in the cart!"
 msgstr ""
 
@@ -813,69 +813,69 @@ msgid "Get lifetime update & premium support."
 msgstr ""
 
 #. translators: product
-#: wpc-fly-cart.php:535
+#: wpc-fly-cart.php:541
 #, php-format
 msgid "Remove %s from cart"
 msgstr ""
 
 #. translators: %s location.
-#: wpc-fly-cart.php:628
+#: wpc-fly-cart.php:634
 #, php-format
 msgid "(estimated for %s)"
 msgstr ""
 
-#: wpc-fly-cart.php:908
+#: wpc-fly-cart.php:952
 msgid "Before cart"
 msgstr ""
 
-#: wpc-fly-cart.php:909
+#: wpc-fly-cart.php:953
 msgid "After cart"
 msgstr ""
 
-#: wpc-fly-cart.php:910
+#: wpc-fly-cart.php:954
 msgid "Before cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:911
+#: wpc-fly-cart.php:955
 msgid "After cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:912
+#: wpc-fly-cart.php:956
 msgid "Before cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:913
+#: wpc-fly-cart.php:957
 msgid "After cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:914
+#: wpc-fly-cart.php:958
 msgid "Before cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:915
+#: wpc-fly-cart.php:959
 msgid "After cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:916
+#: wpc-fly-cart.php:960
 msgid "Before cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:917
+#: wpc-fly-cart.php:961
 msgid "After cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:918
+#: wpc-fly-cart.php:962
 msgid "Before suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:919
+#: wpc-fly-cart.php:963
 msgid "After suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:920
+#: wpc-fly-cart.php:964
 msgid "Before buttons"
 msgstr ""
 
-#: wpc-fly-cart.php:921
+#: wpc-fly-cart.php:965
 msgid "After buttons"
 msgstr ""

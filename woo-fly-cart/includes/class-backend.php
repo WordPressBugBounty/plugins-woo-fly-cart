@@ -1147,8 +1147,8 @@ if ( ! class_exists( 'WPCleverWoofc_Backend' ) ) {
                             <h2 class="woofc-card-title"><?php esc_html_e( 'Premium Version', 'woo-fly-cart' ); ?></h2>
                             <p class="woofc-card-desc">
                                 <?php esc_html_e( 'Get the Premium Version just $29!', 'woo-fly-cart' ); ?>
-                                <a href="https://wpclever.net/downloads/fly-cart?utm_source=pro&utm_medium=woofc&utm_campaign=wporg"
-                                   target="_blank">https://wpclever.net/downloads/fly-cart</a>
+                                <a href="https://wpclever.net/downloads/fly-cart/?utm_source=pro&utm_medium=woofc&utm_campaign=wporg"
+                                   target="_blank">https://wpclever.net/downloads/fly-cart/</a>
                             </p>
                             <p><strong><?php esc_html_e( 'Extra features for Premium Version:', 'woo-fly-cart' ); ?></strong></p>
                             <ul class="woofc-premium-features">

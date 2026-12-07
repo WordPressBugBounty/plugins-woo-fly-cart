@@ -8,17 +8,17 @@ Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
 Requires Plugins: woocommerce
-Version: 6.3.1
+Version: 6.3.2
 Requires at least: 5.9
 WC requires at least: 3.0
-WC tested up to: 11.2
+WC tested up to: 11.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '6.3.1' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '6.3.2' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -141,7 +141,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                     }
 
                     // slick
-                    if ( ( ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ), 'suggested' ) === 'yes' ) && ! empty( self::get_setting( 'suggested', [] ) ) ) || ( ( self::get_setting( 'upsell_funnel', 'yes' ) === 'yes' ) && class_exists( 'Wpcuf' ) && ( self::get_setting( 'upsell_funnel_carousel', 'yes' ) === 'yes' ) ) ) {
+                    if ( ( ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ), 'suggested' ) === 'yes' ) && ( ! empty( self::normalize_suggested( self::get_setting( 'suggested', [] ) ) ) || ( self::get_setting( 'suggested_empty', 'no' ) !== 'no' ) ) ) || ( ( self::get_setting( 'upsell_funnel', 'yes' ) === 'yes' ) && class_exists( 'Wpcuf' ) && ( self::get_setting( 'upsell_funnel_carousel', 'yes' ) === 'yes' ) ) ) {
                         wp_enqueue_style( 'slick', WOOFC_URI . 'assets/slick/slick.css', [], WOOFC_VERSION );
                         wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', [ 'jquery' ], WOOFC_VERSION, true );
                     }
@@ -217,10 +217,16 @@ if ( ! function_exists( 'woofc_init' ) ) {
                     }
 
                     // js
-                    wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', [
+                    $frontend_deps = [
                             'jquery',
-                            'wc-cart-fragments'
-                    ], WOOFC_VERSION, true );
+                            'wc-cart-fragments',
+                    ];
+
+                    if ( wp_script_is( 'wc-add-to-cart', 'registered' ) && ( ! empty( self::normalize_suggested( self::get_setting( 'suggested', [] ) ) ) || ( self::get_setting( 'suggested_empty', 'no' ) !== 'no' ) || ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) ) ) {
+                        $frontend_deps[] = 'wc-add-to-cart';
+                    }
+
+                    wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', $frontend_deps, WOOFC_VERSION, true );
                     wp_localize_script( 'woofc-frontend', 'woofc_vars', apply_filters( 'woofc_vars', [
                                     'wc_ajax_url'             => WC_AJAX::get_endpoint( '%%endpoint%%' ),
                                     'nonce'                   => wp_create_nonce( 'woofc-security' ),
@@ -720,11 +726,16 @@ if ( ! function_exists( 'woofc_init' ) ) {
                 }
 
                 function get_suggested_products( $suggested_products = [], $link = 'no' ) {
+                    $is_slick  = ( count( $suggested_products ) > 1 ) && ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ), 'suggested' ) === 'yes' );
+                    $slick_dir = is_rtl() ? ' dir="rtl"' : '';
+
                     do_action( 'woofc_above_suggested', $suggested_products );
                     echo wp_kses_post( apply_filters( 'woofc_above_suggested_content', '' ) );
                     echo '<div class="woofc-suggested">';
                     echo '<div class="woofc-suggested-heading"><span>' . esc_html( self::localization( 'suggested', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) ) . '</span></div>';
-                    echo '<div class="woofc-suggested-products ' . ( ( count( $suggested_products ) > 1 ) && ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ), 'suggested' ) === 'yes' ) ? 'woofc-suggested-products-slick' : '' ) . '">';
+                    echo '<div class="woofc-suggested-products' . ( $is_slick ? ' woofc-suggested-products-slick' : '' ) . '"' . $slick_dir . '>';
+
+                    add_filter( 'woocommerce_product_add_to_cart_url', [ __CLASS__, 'suggested_add_to_cart_url' ], 99, 2 );
 
                     foreach ( $suggested_products as $suggested_product_id ) {
                         $suggested_product = wc_get_product( $suggested_product_id );
@@ -759,9 +770,42 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         }
                     }
 
+                    remove_filter( 'woocommerce_product_add_to_cart_url', [ __CLASS__, 'suggested_add_to_cart_url' ], 99 );
+
                     echo '</div></div>';
                     echo wp_kses_post( apply_filters( 'woofc_below_suggested_content', '' ) );
                     do_action( 'woofc_below_suggested', $suggested_products );
+                }
+
+                /**
+                 * Sanitize add-to-cart URLs generated inside AJAX fragment requests
+                 * so links never point to raw wc-ajax/admin-ajax endpoints.
+                 *
+                 * @param string     $url     Add-to-cart URL.
+                 * @param WC_Product $product Product object.
+                 *
+                 * @return string
+                 */
+                public static function suggested_add_to_cart_url( $url, $product ) {
+                    if ( ( wp_doing_ajax() || ! empty( $_REQUEST['wc-ajax'] ) ) && ( strpos( $url, 'wc-ajax=' ) !== false || strpos( $url, 'admin-ajax.php' ) !== false ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check for AJAX request context
+                        if ( $product && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+                            $base_url = wp_get_referer();
+
+                            if ( empty( $base_url ) || strpos( $base_url, 'wc-ajax=' ) !== false || strpos( $base_url, 'admin-ajax.php' ) !== false ) {
+                                $base_url = wc_get_cart_url();
+                            }
+
+                            $url = add_query_arg(
+                                    'add-to-cart',
+                                    $product->get_id(),
+                                    remove_query_arg( [ 'wc-ajax', 'added-to-cart', 'add-to-cart' ], $base_url )
+                            );
+                        } else {
+                            $url = remove_query_arg( 'wc-ajax', $url );
+                        }
+                    }
+
+                    return $url;
                 }
 
                 function get_checkout_area() {
