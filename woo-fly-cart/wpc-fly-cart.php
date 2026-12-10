@@ -8,7 +8,7 @@ Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
 Requires Plugins: woocommerce
-Version: 6.3.2
+Version: 6.3.3
 Requires at least: 5.9
 WC requires at least: 3.0
 WC tested up to: 11.3
@@ -18,7 +18,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '6.3.2' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '6.3.3' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -284,17 +284,34 @@ if ( ! function_exists( 'woofc_init' ) ) {
                     }
 
                     if ( isset( $_POST['cart_item_qty'] ) && ! empty( $_POST['cart_item_key'] ) ) {
-                        if ( $cart_item = WC()->cart->get_cart_item( sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ?? '' ) ) ) ) {
-                            $qty = (float) sanitize_text_field( wp_unslash( $_POST['cart_item_qty'] ?? '' ) );
+                        $cart_item_key = sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ?? '' ) );
+
+                        if ( $cart_item = WC()->cart->get_cart_item( $cart_item_key ) ) {
+                            $raw_qty = sanitize_text_field( wp_unslash( $_POST['cart_item_qty'] ?? '' ) );
+
+                            if ( ! is_numeric( $raw_qty ) || ! is_finite( (float) $raw_qty ) ) {
+                                wp_send_json( [ 'action' => 'update_qty' ] );
+                            }
+
+                            $raw_float = (float) $raw_qty;
+                            $qty       = wc_stock_amount( $raw_float );
+
+                            if ( $raw_float > 0 && ( ! is_numeric( $qty ) || ! is_finite( (float) $qty ) || (float) $qty <= 0 || (float) $qty !== $raw_float ) ) {
+                                wp_send_json( [ 'action' => 'update_qty' ] );
+                            }
 
                             if ( ( $max_purchase = $cart_item['data']->get_max_purchase_quantity() ) && ( $max_purchase > 0 ) && ( $qty > $max_purchase ) ) {
                                 $qty = $max_purchase;
                             }
 
                             if ( $qty > 0 ) {
-                                WC()->cart->set_quantity( sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ?? '' ) ), $qty );
+                                $passed_validation = apply_filters( 'woocommerce_update_cart_validation', true, $cart_item_key, $cart_item, $qty );
+
+                                if ( $passed_validation ) {
+                                    WC()->cart->set_quantity( $cart_item_key, $qty );
+                                }
                             } else {
-                                WC()->cart->remove_cart_item( sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ?? '' ) ) );
+                                WC()->cart->remove_cart_item( $cart_item_key );
                             }
                         }
 
